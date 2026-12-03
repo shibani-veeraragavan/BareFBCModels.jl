@@ -1,0 +1,30 @@
+name = "BareFBCModels"
+uuid = "5d8e429f-c535-4bb5-8547-9de62a54c7b2"
+authors = ["shibani-veeraragavan <shibani.veeraragavan@gmail.com>"]
+version = "0.1.0"
+
+[deps]
+SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
+AbstractFBCModels = "5a4f3dfa-1789-40f8-8221-69268c29937c"
+
+[weakdeps]
+MAT = "23992714-dd62-5051-b70f-ba57cb901cac"
+JSON3 = "0f8b85d8-7281-11e9-16c2-39a750bddbf1"
+
+[extensions]
+MATExt = "MAT"
+JSON3Ext = "JSON3"
+
+[compat]
+MAT = "0.10"
+JSON3 = "1"
+AbstractFBCModels = "0.3"
+julia = "1.9"
+
+[extras]
+MAT = "23992714-dd62-5051-b70f-ba57cb901cac"
+JSON3 = "0f8b85d8-7281-11e9-16c2-39a750bddbf1"
+Test = "8dfed614-e22c-5e08-85e1-65c302a76ab3"
+
+[targets]
+test = ["MAT", "Test","JSON3"]
