@@ -78,10 +78,7 @@ function BareFBCModels.load_MAT_model(path::AbstractString;
         reaction_gene_association_dnf = Vector{Vector{String}}[parse_gpr(g) for g in gprs],
         reaction_names = opt_strs("rxnNames", nr),
         reaction_subsystems = subs,
-        metabolite_names = opt_strs("metNames", nm),
-        metabolite_formulas = opt_strs("metFormulas", nm),
-        metabolite_charges = charges,
-        metabolite_inchis = opt_strs("inchis", nm),
+        metabolite_names = opt_strs("metNames", nm)
     )
 end
 
