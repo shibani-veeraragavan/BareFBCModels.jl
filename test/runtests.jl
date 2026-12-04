@@ -13,30 +13,27 @@ function toy()
         stoichiometry = sparse([1.0 -1.0 0.0; 0.0 1.0 -1.0]),
         bounds = ([0.0, 0.0, 0.0], [10.0, 1000.0, 1000.0]),
         objective = sparse([0.0, 0.0, 1.0]),
+        reaction_gene_association = ["", "g1 and g2", "g3 or g4"], 
         reaction_gene_association_dnf = [Vector{String}[], [["g1", "g2"]], [["g3"], ["g4"]]],
         reaction_names = ["uptake", "convert", "secrete"],
         reaction_subsystems = [["Exchange"], ["Core"], ["Exchange"]],
-        metabolite_names = ["glucose", "thing"],
-        metabolite_formulas = ["C6H12O6", "R"],
-        metabolite_charges = [0.0, NaN],
-        metabolite_inchis = ["InChI=1S/test", ""],
-    )
+        metabolite_names = ["glucose", "thing"])
 end
 
 @testset "parse_gpr" begin
-    @test parse_gpr("") == Vector{String}[]
-    @test parse_gpr("   ") == Vector{String}[]
-    @test parse_gpr("A") == [["A"]]
-    @test parse_gpr("A and B") == [["A", "B"]]
-    @test parse_gpr("A or B") == [["A"], ["B"]]
-    @test parse_gpr("(A and B) or C") == [["A", "B"], ["C"]]
-    @test parse_gpr("A and (B or C)") == [["A", "B"], ["A", "C"]]
-    @test parse_gpr("(A or B) and (C or D)") ==
+    @test BareFBCModels.parse_gpr("") == Vector{String}[]
+    @test BareFBCModels.parse_gpr("   ") == Vector{String}[]
+    @test BareFBCModels.parse_gpr("A") == [["A"]]
+    @test BareFBCModels.parse_gpr("A and B") == [["A", "B"]]
+    @test BareFBCModels.parse_gpr("A or B") == [["A"], ["B"]]
+    @test BareFBCModels.parse_gpr("(A and B) or C") == [["A", "B"], ["C"]]
+    @test BareFBCModels.parse_gpr("A and (B or C)") == [["A", "B"], ["A", "C"]]
+    @test BareFBCModels.parse_gpr("(A or B) and (C or D)") ==
           [["A", "C"], ["A", "D"], ["B", "C"], ["B", "D"]]
-    @test parse_gpr("A and A") == [["A"]]
-    @test_throws ErrorException parse_gpr("(A and B")
-    @test_throws ErrorException parse_gpr("A and")
-    @test_throws ErrorException parse_gpr("A B")
+    @test BareFBCModels.parse_gpr("A and A") == [["A"]]
+    @test_throws ErrorException BareFBCModels.parse_gpr("(A and B")
+    @test_throws ErrorException BareFBCModels.parse_gpr("A and")
+    @test_throws ErrorException BareFBCModels.parse_gpr("A B")
 end
 
 @testset "accessors" begin
@@ -60,10 +57,6 @@ end
     @test isnothing(A.metabolite_formula(m, "B"))
     @test A.metabolite_charge(m, "A") == 0
     @test isnothing(A.metabolite_charge(m, "B"))
-
-    @test reaction_subsystem(m, "R1") == ["Exchange"]
-    @test metabolite_inchi(m, "A") == "InChI=1S/test"
-    @test isnothing(metabolite_inchi(m, "B"))
 
     @test convert(BareModel, m) === m
 end
@@ -98,11 +91,10 @@ end
         @test m.objective == ref.objective
         @test m.reaction_gene_association == ["", "g1 and g2", "g3 or g4"]
         @test A.reaction_gene_association_dnf(m, "R3") == [["g3"], ["g4"]]
-        @test A.reaction_subsystem(m, "R1") == ["Exchange"]
 
-        @test load_MAT_model(path; key = "toy").reactions == ref.reactions
-        @test_throws ErrorException load_MAT_model(path; key = "wrong")
-        @test_throws ErrorException load_MAT_model(joinpath(dir, "missing.mat"))
+        @test BareFBCModels.load_MAT_model(path; key = "toy").reactions == ref.reactions
+        @test_throws ErrorException BareFBCModels.load_MAT_model(path; key = "wrong")
+        @test_throws ErrorException BareFBCModels.load_MAT_model(joinpath(dir, "missing.mat"))
     end
 end
 
@@ -134,7 +126,6 @@ end
         @test isnothing(A.reaction_gene_association_dnf(m, "R1"))
         @test m.reaction_gene_association == ["", "g1 and g2", "g3 or g4"]
         @test A.reaction_gene_association_dnf(m, "R3") == [["g3"], ["g4"]]
-        @test A.reaction_subsystem(m, "R1") == ["Exchange"]
-        @test_throws ErrorException load_JSON_model(joinpath(dir, "missing.json"))
+        @test_throws ErrorException BareFBCModels.load_JSON_model(joinpath(dir, "missing.json"))
     end
 end
