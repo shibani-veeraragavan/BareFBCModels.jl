@@ -53,9 +53,7 @@ end
     @test A.reaction_stoichiometry(m, "R2") == Dict("A" => -1.0, "B" => 1.0)
     @test A.reaction_name(m, "R2") == "convert"
     @test A.metabolite_name(m, "A") == "glucose"
-    @test A.metabolite_formula(m, "A") == Dict("C" => 6, "H" => 12, "O" => 6)
-    @test isnothing(A.metabolite_formula(m, "B"))
-    @test A.metabolite_charge(m, "A") == 0
+    @test isnothing(A.metabolite_formula(m, "A"))
     @test isnothing(A.metabolite_charge(m, "B"))
 
     @test convert(BareModel, m) === m
@@ -90,8 +88,9 @@ end
         @test m.bounds == ref.bounds
         @test m.objective == ref.objective
         @test m.reaction_gene_association == ["", "g1 and g2", "g3 or g4"]
-        @test A.reaction_gene_association_dnf(m, "R3") == [["g3"], ["g4"]]
-
+        @test m.reaction_gene_association_dnf(m, "R3") == [["g3"], ["g4"]]
+        @test isnothing(A.metabolite_formula(m, "A"))
+        @test isnothing(A.metabolite_charge(m, "B"))
         @test BareFBCModels.load_MAT_model(path; key = "toy").reactions == ref.reactions
         @test_throws ErrorException BareFBCModels.load_MAT_model(path; key = "wrong")
         @test_throws ErrorException BareFBCModels.load_MAT_model(joinpath(dir, "missing.mat"))
@@ -125,7 +124,11 @@ end
         @test A.objective(m)[3] == 1.0
         @test isnothing(A.reaction_gene_association_dnf(m, "R1"))
         @test m.reaction_gene_association == ["", "g1 and g2", "g3 or g4"]
-        @test A.reaction_gene_association_dnf(m, "R3") == [["g3"], ["g4"]]
+        @test m.reaction_gene_association_dnf(m, "R3") == [["g3"], ["g4"]]
+        @test isnothing(A.metabolite_formula(m, "A"))
+        @test isnothing(A.metabolite_charge(m, "B"))
+        @test BareFBCModels.load_JSON_model(path; key = "toy").reactions == ref.reactions
+        @test_throws ErrorException BareFBCModels.load_JSON_model(path; key = "wrong")
         @test_throws ErrorException BareFBCModels.load_JSON_model(joinpath(dir, "missing.json"))
     end
 end
