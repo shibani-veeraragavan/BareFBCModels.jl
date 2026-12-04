@@ -56,10 +56,7 @@ function BareFBCModels.load_JSON_model(path::AbstractString)
         reaction_gene_association = gprs,
         reaction_gene_association_dnf = Vector{Vector{String}}[parse_gpr(g) for g in gprs],
         reaction_names = String[_s(get(r, :name, "")) for r in rxns],
-        reaction_subsystems = subs,
-        metabolite_names = String[_s(get(m, :name, "")) for m in mets],
-        metabolite_formulas = String[_s(get(m, :formula, "")) for m in mets],
-        metabolite_charges = Float64[_f(get(m, :charge, nothing), NaN) for m in mets],
+        reaction_subsystems = subs
     )
 end
 
