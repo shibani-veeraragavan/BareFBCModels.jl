@@ -71,11 +71,6 @@ end
 AB.reaction_gene_products_available(m::BareModel, rid::String, available::Function) =
     AB.reaction_gene_products_available_from_dnf(m, rid, available)
 
-# replaces the BareModels-only reaction_subsystem function
-function AB.reaction_subsystem(m::BareModel, rid::String)
-    m.reaction_subsystems[m.reaction_index[rid]]   # KeyError for unknown IDs, like CanonicalModel
-end
-
 function AB.reaction_stoichiometry(m::BareModel, rid::String)
     i = get(m.reaction_index, rid, nothing)
     isnothing(i) && return nothing
@@ -161,20 +156,13 @@ function parse_gpr(s::AbstractString)
     unique!(Vector{String}[unique(c) for c in dnf])
 end
 
-# ---------------------------------------------------------------------------
-# Loading (implemented in ext/MATExt.jl, needs MAT.jl)
-# ---------------------------------------------------------------------------
-
 """
-    load_MAT_model(path; key = nothing) -> BareModel
+    load(BareModel, path) -> BareModel
 
-Load a COBRA/RAVEN-style `.mat` model. Requires `using MAT`.
-`key` is the name of the top-level struct (default: `"humanGEM"`, or the only
-variable in the file).
+Load a COBRA/RAVEN-style `.mat` or '.json' model (model type automatically determined).
+Requires `using MAT` or `using JSON3`. Functions load_MAT_model and load_JSON_model are 
+implemented in ext/MATExt.jl and ext/JSONExt.jl, respectively.
 """
-# load_MAT_model(args...; kwargs...) =
-#     error("Loading .mat files requires MAT.jl: run `using MAT` first.")
-
 function AB.load(::Type{BareModel}, path::String)
     ext = lowercase(splitext(path)[2])
     if ext == ".mat"
@@ -221,4 +209,4 @@ function Base.convert(::Type{BareModel}, m::AB.AbstractFBCModel)
     )
 end
 
-end # module
+end 
