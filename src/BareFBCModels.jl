@@ -153,6 +153,16 @@ function parse_gpr(s::AbstractString)
     unique!(Vector{String}[unique(c) for c in dnf])
 end
 
+# ---------------------------------------------------------------------------
+# Conversion from any other AbstractFBCModel (e.g. CanonicalModel)
+# ---------------------------------------------------------------------------
+
+load_MAT_model(args...; kwargs...) =
+    error("Loading .mat files requires MAT.jl: run `using MAT` first.")
+
+load_JSON_model(args...; kwargs...) =
+    error("Loading .json files requires JSON3.jl: run `using JSON3` first.")
+
 """
     load(BareModel, path) -> BareModel
 
