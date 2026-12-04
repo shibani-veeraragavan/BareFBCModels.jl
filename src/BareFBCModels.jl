@@ -68,9 +68,6 @@ function AB.reaction_gene_association_dnf(m::BareModel, rid::String)
     isempty(dnf) ? nothing : dnf
 end
 
-AB.reaction_gene_products_available(m::BareModel, rid::String, available::Function) =
-    AB.reaction_gene_products_available_from_dnf(m, rid, available)
-
 function AB.reaction_stoichiometry(m::BareModel, rid::String)
     i = get(m.reaction_index, rid, nothing)
     isnothing(i) && return nothing
