@@ -7,7 +7,7 @@ using SparseArrays
 # MATLAB cells/char arrays come back in several shapes; normalise defensively.
 _str(x::AbstractString) = String(x)
 _str(x::AbstractArray) = isempty(x) ? "" : _str(first(x))
-_str(x::AbstractChar) = String(x)
+_str(x::AbstractChar) = string(x)
 _str(::Any) = ""
 
 _num(x::Real) = Float64(x)
