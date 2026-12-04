@@ -88,7 +88,7 @@ end
         @test m.bounds == ref.bounds
         @test m.objective == ref.objective
         @test m.reaction_gene_association == ["", "g1 and g2", "g3 or g4"]
-        @test m.reaction_gene_association_dnf(m, "R3") == [["g3"], ["g4"]]
+        @test A.reaction_gene_association_dnf(m, "R3") == [["g3"], ["g4"]]
         @test isnothing(A.metabolite_formula(m, "A"))
         @test isnothing(A.metabolite_charge(m, "B"))
         @test BareFBCModels.load_MAT_model(path; key = "toy").reactions == ref.reactions
@@ -124,10 +124,10 @@ end
         @test A.objective(m)[3] == 1.0
         @test isnothing(A.reaction_gene_association_dnf(m, "R1"))
         @test m.reaction_gene_association == ["", "g1 and g2", "g3 or g4"]
-        @test m.reaction_gene_association_dnf(m, "R3") == [["g3"], ["g4"]]
+        @test A.reaction_gene_association_dnf(m, "R3") == [["g3"], ["g4"]]
         @test isnothing(A.metabolite_formula(m, "A"))
         @test isnothing(A.metabolite_charge(m, "B"))
-        @test BareFBCModels.load_JSON_model(path; key = "toy").reactions == ref.reactions
+        @test BareFBCModels.load_JSON_model(path).reactions == ["R1", "R2", "R3"]
         @test_throws ErrorException BareFBCModels.load_JSON_model(path; key = "wrong")
         @test_throws ErrorException BareFBCModels.load_JSON_model(joinpath(dir, "missing.json"))
     end
