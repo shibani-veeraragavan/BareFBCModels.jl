@@ -1,6 +1,6 @@
 using Test
 using SparseArrays
-using MAT
+using MAT, JSON3
 using BareFBCModels
 import AbstractFBCModels as A
 
