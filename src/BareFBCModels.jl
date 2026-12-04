@@ -16,7 +16,7 @@ module BareFBCModels
 import AbstractFBCModels as AB
 using SparseArrays
 
-export BareModel
+export BareModel, parse_gpr
 
 """
     BareModel
